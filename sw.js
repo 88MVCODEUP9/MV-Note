@@ -1,4 +1,4 @@
-const CACHE_NAME = "mv-note-v4-structure"
+const CACHE_NAME = "mv-note-v5-gestos"
 // Use the service worker's directory as the base so the PWA also works when
 // deployed below the domain root (for example on GitHub Pages).
 const BASE_URL = new URL("./", self.registration.scope)
@@ -12,6 +12,7 @@ const PRECACHE_URLS = [
   "./offline.html",
   "./src/config.js",
   "./src/precision.js",
+  "./src/gestures.js",
   "./manifest.json",
   "./sw.js",
   "./favicon.ico",

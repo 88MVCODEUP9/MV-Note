@@ -61,3 +61,7 @@ button:focus-visible, [role="button"]:focus-visible, input:focus-visible {
 .theme-settings > header > p { order: 2; margin-top: 12px; }
 .theme-settings > div > div { display: flex !important; flex-direction: row !important; }
 .theme-settings > div > div > button { flex: 1 1 0% !important; min-width: 0 !important; }
+
+/* WebView: sem lupa/menu de seleção, sem realce de toque e sem copiar-ao-segurar no desenho e nos botões. */
+html, body { -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.touch-paint, .touch-paint *, button, [role="button"] { -webkit-user-select: none; user-select: none; }

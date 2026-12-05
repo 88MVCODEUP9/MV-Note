@@ -141,14 +141,17 @@ export default function App() {
         setDisplayZoomControls={false}
         injectedJavaScriptBeforeContentLoaded={MOBILE_POLISH}
         injectedJavaScript={MOBILE_POLISH}
-        allowingBackForwardNavigationGestures
+        allowingBackForwardNavigationGestures={false}
         setSupportMultipleWindows={false}
-        overScrollMode="always"
+        overScrollMode="never"
         nestedScrollEnabled
         scrollEnabled
         showsVerticalScrollIndicator
-        bounces
+        bounces={false}
         androidLayerType="hardware"
+        textZoom={100}
+        allowsLinkPreview={false}
+        dataDetectorTypes="none"
         onNavigationStateChange={(state) => setCanGoBack(state.canGoBack)}
         onShouldStartLoadWithRequest={(request) => openExternalLink(request.url)}
         onLoadStart={() => { setLoading(true); setHasError(false); }}
