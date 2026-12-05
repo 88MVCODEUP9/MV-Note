@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "MV Note",
+    "slug": "mv-note",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "scheme": "mvnote",
+    "icon": "../images/icon-512-maskable.png",
+    "android": {
+      "package": "com.mvnote.app",
+      "adaptiveIcon": {
+        "foregroundImage": "../images/icon-512-maskable.png",
+        "backgroundColor": "#05071c"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "com.mvnote.app",
+      "supportsTablet": true
+    }
+  }
+}

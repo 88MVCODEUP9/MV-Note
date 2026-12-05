@@ -1,13 +1,35 @@
-const CACHE_NAME = "mv-note-v1"
-const OFFLINE_URL = "/offline.html"
+const CACHE_NAME = "mv-note-v4-structure"
+// Use the service worker's directory as the base so the PWA also works when
+// deployed below the domain root (for example on GitHub Pages).
+const BASE_URL = new URL("./", self.registration.scope)
+const assetUrl = (path) => new URL(path, BASE_URL).toString()
+const OFFLINE_URL = assetUrl("offline.html")
 
 // Assets to cache for offline work
 const PRECACHE_URLS = [
-  "/",
-  "/index.html",
-  "/config.js",
-  "/manifest.json",
-  "/sw.js",
+  "./",
+  "./index.html",
+  "./offline.html",
+  "./src/config.js",
+  "./src/precision.js",
+  "./manifest.json",
+  "./sw.js",
+  "./favicon.ico",
+  "./favicon-32.png",
+  "./apple-touch-icon.png",
+  "./icon-192-maskable.png",
+  "./icon-512-maskable.png",
+  "./assets/mv-note-overrides.css",
+  "./assets/index-DzWiAExk.prec1.js",
+  "./assets/index-LhqRa7x9.css",
+  "./assets/pwa-O_ZjUQF8.js",
+  "./assets/export-image-D64HjN4c.js",
+  "./assets/html2canvas-DXy-v4aJ.js",
+  "./assets/pdf-ChBKok5N.js",
+  "./assets/pdf.worker.min-CjEcRF4W.mjs",
+  "./assets/purify.es-Bvo9QlJ8.js",
+  "./assets/web-B_OqqKC4.js",
+  "./assets/web-ClBvFp_p.js",
 ]
 
 self.addEventListener("install", (event) => {

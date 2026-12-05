@@ -1,0 +1,63 @@
+/* MV Note UI polish: long sheets, accessible controls and reliable theme tokens. */
+html, body, #root { min-height: 100%; }
+body { overflow-x: hidden; overflow-y: auto; }
+
+.editor-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) var(--muted);
+}
+.editor-scroll:focus-visible { outline: 3px solid var(--ring); outline-offset: -3px; }
+.editor-scroll::-webkit-scrollbar { width: 10px; }
+.editor-scroll::-webkit-scrollbar-track { background: var(--muted); border-radius: 999px; }
+.editor-scroll::-webkit-scrollbar-thumb { background: var(--primary); border: 3px solid var(--muted); border-radius: 999px; }
+
+button:focus-visible, [role="button"]:focus-visible, input:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+[data-slot="switch"] {
+  min-width: 48px !important;
+  min-height: 28px !important;
+  border: 2px solid var(--input) !important;
+}
+[data-slot="switch"][data-state="checked"] {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+[data-slot="switch"] [data-slot="switch-thumb"] { box-shadow: 0 1px 3px #0005; }
+
+/* Dark theme: stronger separation between page, cards and controls. */
+.dark {
+  --background: #080d27;
+  --card: #10183d;
+  --popover: #10183d;
+  --secondary: #1b2857;
+  --secondary-foreground: #f4f7ff;
+  --muted: #172348;
+  --muted-foreground: #b9c5ee;
+  --accent: #26366f;
+  --accent-foreground: #e7edff;
+  --border: #33447e;
+  --input: #40538f;
+  --ring: #86a0ff;
+}
+@media (prefers-contrast: more) {
+  :root { --foreground: #050914; --muted-foreground: #24345d; --border: #7180a6; }
+  .dark { --foreground: #fff; --muted-foreground: #e0e7ff; --border: #9eaff0; }
+}
+
+/* Settings: show the appearance control before the other preference groups. */
+.theme-settings { order: -1; }
+.theme-settings { display: flex !important; flex-direction: column !important; }
+.theme-settings > header { display: contents !important; }
+.theme-settings > header > h3 { order: 0; margin-bottom: 12px; }
+.theme-settings > div { order: 1; display: block !important; }
+.theme-settings > div > div { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; width: 100%; }
+.theme-settings > header > p { order: 2; margin-top: 12px; }
+.theme-settings > div > div { display: flex !important; flex-direction: row !important; }
+.theme-settings > div > div > button { flex: 1 1 0% !important; min-width: 0 !important; }

@@ -2,9 +2,9 @@
 """Servidor local do MV Note (site 1).
 
 Uso:
-    python3 servidor.py                  # http://localhost:8000
-    MV_NOTE_PORT=8100 python3 servidor.py
-    MV_HOST=0.0.0.0 python3 servidor.py  # acessar de outro aparelho na rede
+    python3 scripts/servidor.py                  # http://localhost:8000
+    MV_NOTE_PORT=8100 python3 scripts/servidor.py
+    MV_HOST=0.0.0.0 python3 scripts/servidor.py  # acessar de outro aparelho na rede
 """
 
 from __future__ import annotations
